@@ -16,12 +16,14 @@ class GameViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(GameState())
     val uiState: StateFlow<GameState> = _uiState.asStateFlow()
 
+    private val MAX_SEQUENCE = 10
+
     init {
         startGame()
     }
 
     private fun startGame() {
-        val firstColor = ColorOption.values()[Random.nextInt(ColorOption.values().size)]
+        val firstColor = ColorOption.entries[Random.nextInt(ColorOption.entries.size)]
         _uiState.update { it.copy(sequence = listOf(firstColor)) }
         playSequence()
     }
@@ -32,36 +34,41 @@ class GameViewModel : ViewModel() {
             delay(1000)
             for (color in _uiState.value.sequence) {
                 _uiState.update { it.copy(highlightedColor = color) }
-                delay(800)
+                delay(1200) // Increased highlight duration from 800ms to 1200ms
                 _uiState.update { it.copy(highlightedColor = null) }
-                delay(200)
+                delay(300) // Slightly increased pause between colors
             }
             _uiState.update { it.copy(isPlayingSequence = false) }
         }
     }
 
     fun onColorClick(color: ColorOption) {
-        if (_uiState.value.isPlayingSequence || _uiState.value.isGameOver) return
+        val currentState = _uiState.value
+        if (currentState.isPlayingSequence || currentState.isGameOver) return
 
-        val currentUserSequence = _uiState.value.userSequence + color
+        val currentUserSequence = currentState.userSequence + color
         val index = currentUserSequence.size - 1
 
-        if (color == _uiState.value.sequence[index]) {
-            _uiState.update { it.copy(userSequence = currentUserSequence) }
-            
-            if (currentUserSequence.size == _uiState.value.sequence.size) {
-                // Round completed
-                _uiState.update { it.copy(score = it.sequence.size) }
-                nextRound()
+        if (color == currentState.sequence[index]) {
+            if (currentUserSequence.size == currentState.sequence.size) {
+                val newScore = currentUserSequence.size
+                _uiState.update { it.copy(userSequence = currentUserSequence, score = newScore) }
+                
+                if (newScore >= MAX_SEQUENCE) {
+                    _uiState.update { it.copy(isGameOver = true) }
+                } else {
+                    nextRound()
+                }
+            } else {
+                _uiState.update { it.copy(userSequence = currentUserSequence) }
             }
         } else {
-            // Game Over
             _uiState.update { it.copy(isGameOver = true) }
         }
     }
 
     private fun nextRound() {
-        val nextColor = ColorOption.values()[Random.nextInt(ColorOption.values().size)]
+        val nextColor = ColorOption.entries[Random.nextInt(ColorOption.entries.size)]
         _uiState.update { 
             it.copy(
                 sequence = it.sequence + nextColor,

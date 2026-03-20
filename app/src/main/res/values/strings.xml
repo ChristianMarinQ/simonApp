@@ -1,3 +1,19 @@
 <resources>
-    <string name="app_name">simonApp</string>
+    <string name="app_name">SIMONAPP</string>
+    <string name="home_description">Pon a prueba tu memoria.\nRepite la secuencia de colores\nque se muestra.</string>
+    <string name="player_name_label">NOMBRE DEL JUGADOR</string>
+    <string name="player_name_placeholder">INTRODUCE TU NOMBRE</string>
+    <string name="start_game_button">EMPEZAR JUEGO</string>
+
+    <string name="game_player_label">JUGADOR</string>
+    <string name="game_round_label">RONDA</string>
+    <string name="game_status_observing">OBSERVA...</string>
+    <string name="game_status_turn">¡TU TURNO!</string>
+
+    <string name="results_title_win">¡FELICITACIONES!</string>
+    <string name="results_subtitle_win">Has completado el juego con éxito</string>
+    <string name="results_title_game_over">¡JUEGO TERMINADO!</string>
+    <string name="results_subtitle_game_over">Sigue practicando para mejorar</string>
+    <string name="results_score_label">PUNTAJE FINAL</string>
+    <string name="results_restart_button">VOLVER AL INICIO</string>
 </resources>
